@@ -645,7 +645,7 @@ class Edict:
         return fr, (4 if k < 0.4 else 1)
 
 class Outro:
-    ROLES = [('出品人', '西几王传媒'), ('后期总监', '沉溺'), ('编剧 / 导演', '沉溺'), ('美术设计', 'Cait'), ('音乐', '西几王'), ('AI画师', '沉溺　索恩')]
+    ROLES = [('出品人', '西几王传媒'), ('后期总监', '沉溺'), ('编剧 / 导演', '沉溺'), ('美术设计', '沉溺'), ('音乐', '西几王'), ('AI画师', '沉溺　索恩')]
     def __init__(self, peak): self.peak = peak
     def frame(self, t, dt, P, s0, s1):
         fr, ca = self.peak.frame(t, dt, {'dawn': 1.0}, s0, s1)

@@ -1599,7 +1599,7 @@ class E32(Credits):   # S135 CU 手握刀柄，沿刀身滑移；署名②：美
     def __init__(self):
         n = K.fbm(H // 2, W // 2, 1360, base=4, octaves=5)
         self.bg = cv2.resize(((0.03 + 0.06 * n)[..., None] * np.array([1.0, 0.8, 0.6], np.float32)).astype(np.float32), (W, H))
-        self.blocks = [('美术设计', ['Cait'], 1700, 230, 230.15, 0.8), ('后期总监', ['沉溺'], 1470, 230, 230.75, 0.8)]
+        self.blocks = [('美术设计', ['沉溺'], 1700, 230, 230.15, 0.8), ('后期总监', ['沉溺'], 1470, 230, 230.75, 0.8)]
 
     def render(self, t):
         u = self.u(t)
