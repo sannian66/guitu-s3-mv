@@ -1544,7 +1544,7 @@ class Credits(Shot):
 class E31(Credits):   # S134（第六棒重做，去尾奏「地平线 + 中心光」同构）：正俯拍微距 —— 焦土上散着被斩碎的律令残纸（「天」「理」「规」「章」残字），
     #  焦边余烬一明一灭、逐渐冷却，细烟上升；晨光从右上斜掠。署名① 在右侧
     def __init__(self):
-        self.blocks = [('出品人', ['西几王传媒'], 1660, 230, 227.85, 0.9), ('编剧 / 导演', ['苏打'], 1430, 230, 228.45, 0.8)]
+        self.blocks = [('出品人', ['西几王传媒'], 1660, 230, 227.85, 0.9), ('编剧 / 导演', ['沉溺'], 1430, 230, 228.45, 0.8)]
         yy, xx = E.grid()
         n1 = cv2.resize(K.fbm(H // 2, W // 2, 1350, base=10, octaves=6), (W, H)); n2 = cv2.resize(K.fbm(H // 2, W // 2, 1351, base=60, octaves=3), (W, H))
         key = np.clip(0.35 + 0.75 * np.exp(-(((xx - 1900) / 1400) ** 2 + ((yy - 0) / 900) ** 2)), 0, 1.2)
@@ -1622,7 +1622,7 @@ class E33(Credits):   # S135b（第六棒重做，去尾奏「地平线 + 中心
         r = np.random.default_rng(1371)
         self.bok = [(r.uniform(900, 1950), r.uniform(120, 600), r.uniform(18, 60), r.uniform(0.1, 0.35)) for _ in range(22)]
         self.ash = [(r.uniform(0, W), r.uniform(-200, H), r.uniform(4, 13), r.uniform(0.3, 1.0), r.uniform(0, 6.28)) for _ in range(70)]
-        self.blocks = [('AI画师', ['沉溺·雪晴·索恩'], 250, 200, 232.35, 1.0)]
+        self.blocks = [('AI画师', ['沉溺·索恩'], 250, 200, 232.35, 1.0)]
 
     def credits(self, fr, t):
         for (role, names, x, y, ts, dur) in self.blocks:
