@@ -5,7 +5,7 @@
 精灵合成一律 grade=NEU / rim=NORIM / wrap=0 / shade=None。切点、镜长、入转场、MOVE 运镜、SHAKE 冲击、鼓点表全部沿用 e_r9 之后的现版。
 文字（USER_NOTES_r8）：
   - E31（S134）灼烧露出的「天」「理」「规」「章」「律」—— 画进生图 EB_scraps（逐字放大核对），代码只做「灰烬烧开、露出字」的动画。
-  - 片名「谁定正邪」/「鬼屠 · 第二季」/「主题曲《谁定正邪》」、6 行出品署名、「鬼屠」印章 —— 合同要求（HANDOFF §1），保留；
+  - 片名「谁定正邪」/「鬼屠 · 第二季」/「主题曲《谁定正邪》」、7 行出品署名（2026-12-02 用户改：编剧/导演 沉溺、AI画师去雪晴、新增发行运营 元宵）、「鬼屠」印章 —— 合同要求（HANDOFF §1），保留；
     改为宣纸墨书（墨晕洇开，无描边/投影/外发光的电脑字效果），「邪」与印章血红，不用金。
   - E27c「天理昭彰」匾字（用户 11-11 要求看到）：画进生图 EB_plaque_front，代码只做斩开 —— 斩线落在「理｜昭」字缝。
   - 其余画面字一律不出。
@@ -323,18 +323,23 @@ def credit(fr, role, names, x, y, p, color, role_size=42, name_size=84, seal_tex
 
 
 class CreditsD(Shot):
-    """blocks = (role, names, x, y_top, t_start, dur)；ccol 'white'（暗底）/ 'ink'（亮底：宣纸墨书，无描边/投影/外发光）。"""
+    """blocks = (role, names, x, y_top, t_start, dur[, role_size, name_size])；
+    ccol 'white'（暗底）/ 'ink'（亮底：宣纸墨书，无描边/投影/外发光）。"""
     blocks = []
     ccol = 'white'
     fade = True
     kws = {}
 
     def credits(self, fr, t):
-        for (role, names, x, y, ts, dur) in self.blocks:
+        for blk in self.blocks:
+            role, names, x, y, ts, dur = blk[:6]
             p = c01((t - ts) / dur)
             if p <= 0: continue
             out = c01((t - (self.t1 - 0.35)) / 0.35) if self.fade else 0.0
-            g = credit(fr.copy(), role, names, x, y, p, self.ccol, **self.kws)
+            kw = dict(self.kws)
+            if len(blk) > 6: kw['role_size'] = blk[6]
+            if len(blk) > 7: kw['name_size'] = blk[7]
+            g = credit(fr.copy(), role, names, x, y, p, self.ccol, **kw)
             fr = g * (1 - out) + fr * out
         return fr
 
@@ -658,7 +663,7 @@ class E31(CreditsD):   # S134 正俯拍：焦土（EB_ground）上散着五片�
     ORDER = ['理', '天', '规', '章', '律']     # 生图里的连通块按质心 (x,y) 映射：见 __init__
 
     def __init__(self):
-        self.blocks = [('出品人', ['西几王传媒'], 1700, 185, 227.85, 0.9), ('编剧 / 导演', ['苏打'], 1430, 185, 228.45, 0.8)]
+        self.blocks = [('出品人', ['西几王传媒'], 1700, 185, 227.85, 0.9), ('编剧 / 导演', ['沉溺'], 1430, 185, 228.45, 0.8)]
         self.bg = np.clip(plate('EB_ground', flip=True), 0, 1) ** 0.62                        # 焦土提一档（网点中灰，白灰烬占面积）
         P = cv2.cvtColor(cv2.imread(D + 'EB_scraps_cut.png', cv2.IMREAD_UNCHANGED), cv2.COLOR_BGRA2RGBA).astype(np.float32) / 255
         F, A = P[..., :3], P[..., 3]
@@ -727,7 +732,7 @@ class E32(CreditsD):   # S135 握刀（返工：中式直刀 + 中式护手 EB_h
     ccol = 'ink'
 
     def __init__(self):
-        self.blocks = [('美术设计', ['Cait'], 1720, 170, 230.15, 0.8), ('后期总监', ['沉溺'], 1440, 170, 230.75, 0.8)]
+        self.blocks = [('美术设计', ['沉溺'], 1720, 170, 230.15, 0.8), ('后期总监', ['沉溺'], 1440, 170, 230.75, 0.8)]
         self.L = lay('EB_hilt2', feather=30)
         self.bg = view4(plate4('EB_sky'), 1.35, 1100, 520)          # 白天墨云上部（1.35 倍，取景中心在窗口内）
         self.d = np.array([0.964, -0.268])
@@ -760,7 +765,7 @@ class E33(CreditsD):   # S135b（返工：换景 + 去亮漆）雪地上横着�
     ccol = 'ink'
 
     def __init__(self):
-        self.blocks = [('AI画师', ['沉溺', '雪晴', '索恩'], 380, 175, 232.35, 1.0)]
+        self.blocks = [('AI画师', ['沉溺', '索恩'], 380, 175, 232.35, 1.0)]
         self.kws = dict(role_size=44, name_size=82, seal_text='画', seed=7)
         self.fade = False
         self.L = lay('EB_scabbard2')
@@ -882,7 +887,7 @@ class E34(CreditsD, _Dawn):   # S136 ELS：晨雾山水、血红朝日在左，�
     fade = False
 
     def __init__(self):
-        self.blocks = [('音乐', ['西几王'], 1700, 230, 234.55, 0.5)]
+        self.blocks = [('音乐', ['西几王'], 1700, 230, 234.55, 0.5), ('发行运营', ['元宵'], 1450, 230, 234.55, 0.5)]
         self.dawn_init()
 
     def render(self, t):
@@ -904,7 +909,7 @@ class E34L(CreditsD, _Dawn):   # S136L LS（7061 强拍硬切）：同一日出�
     ccol = 'ink'
 
     def __init__(self):
-        self.blocks = [('音乐', ['西几王'], 1700, 230, 234.55, 0.5)]
+        self.blocks = [('音乐', ['西几王'], 1700, 230, 234.55, 0.5), ('发行运营', ['元宵'], 1450, 230, 234.55, 0.5)]
         self.dawn_init()
 
     def render(self, t):
